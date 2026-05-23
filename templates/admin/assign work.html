@@ -1,0 +1,44 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+
+    <div class="card shadow-sm p-4">
+      <h4 class="text-center text-primary mb-4">Assign Reporter</h4>
+
+      <form method="post" action="/myapp/assign_work_post/">
+        {% csrf_token %}
+
+        <div class="row g-3 justify-content-center">
+
+          <!-- Select Reporter -->
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Select Reporter</label>
+            <select name="reporter" class="form-control" required>
+              <option value="">-- Select Reporter --</option>
+              {% for i in data %}
+              <option value="{{ i.id }}">
+                {{ i.staff_name }} - {{ i.email }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-center mt-4">
+          <button type="submit" class="btn btn-primary btn-lg">
+            Assign
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</body>
+
+{% endblock %}

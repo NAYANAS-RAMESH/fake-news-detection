@@ -1,0 +1,101 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow-lg p-5 rounded">
+      <h3 class="text-center text-primary mb-4 fw-bold">Reply Form</h3>
+
+      <form id="form1" name="form1" method="post" action="/myapp/send_reply_post/">
+        {% csrf_token %}
+        <input type="hidden" value="{{ data.id }}" name="c_id"/>
+
+        <table class="table table-bordered">
+          <tr>
+            <td><label for="textarea" class="fw-semibold">Reply</label></td>
+            <td>
+              <textarea
+                name="textarea"
+                id="textarea"
+                class="form-control"
+                cols="45"
+                rows="5"
+                placeholder="Write your reply here..."
+                required></textarea>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" align="center">
+              <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">
+                Submit
+              </button>
+            </td>
+          </tr>
+        </table>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add interactive hover animation and improve form styling -->
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      max-width: 800px; /* Increased width */
+      margin: auto;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .table {
+      margin-bottom: 0;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      padding: 12px;
+      box-shadow: none;
+    }
+
+    textarea.form-control {
+      resize: none;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 5px;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+      transition: background-color 0.3s ease;
+    }
+
+    .table td {
+      vertical-align: middle;
+      padding: 10px;
+    }
+
+    .table-bordered td {
+      border: 1px solid #dee2e6;
+    }
+
+    .table-bordered th {
+      border: 1px solid #dee2e6;
+      background-color: #f1f3f5;
+    }
+  </style>
+</body>
+
+{% endblock %}

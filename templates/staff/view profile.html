@@ -1,0 +1,107 @@
+
+{% extends "staff/staffindex.html" %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Profile</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .profile-box {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 50px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        table {
+            width: 100%;
+            margin-top: 15px;
+        }
+        td {
+            padding: 8px;
+        }
+        th {
+            text-align: left;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-box">
+    <center>
+        <h2>Staff Profile</h2>
+
+        <!-- Profile Photo -->
+        <img src="{{ data.photo }}" alt="Profile Photo">
+    </center>
+
+    <table>
+        <tr>
+            <th>Name:</th>
+            <td>{{ data.staff_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Email:</th>
+            <td>{{ data.email }}</td>
+        </tr>
+
+        <tr>
+            <th>Phone:</th>
+            <td>{{ data.phone_number }}</td>
+        </tr>
+
+        <tr>
+            <th>Gender:</th>
+            <td>{{ data.gender }}</td>
+        </tr>
+
+        <tr>
+            <th>Post:</th>
+            <td>{{ data.post }}</td>
+        </tr>
+
+        <tr>
+            <th>Place:</th>
+            <td>{{ data.place }}</td>
+        </tr>
+
+        <tr>
+            <th>District:</th>
+            <td>{{ data.district }}</td>
+        </tr>
+
+        <tr>
+            <th>PIN:</th>
+            <td>{{ data.pin }}</td>
+        </tr>
+
+        <tr>
+            <th>ID Proof:</th>
+            <td><a href="{{ data.id_proof }}">View</a></td>
+        </tr>
+
+        <tr>
+            <th>Status:</th>
+            <td>{{ data.status }}</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
+{% endblock %}

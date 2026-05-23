@@ -1,0 +1,91 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded">
+      <h3 class="text-center text-primary mb-4 fw-bold">Edit Staff Information</h3>
+
+      <!-- Edit Staff Form -->
+      <form action="/myapp/edit_staff_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="staffName" class="form-label">Username</label>
+          <input type="hidden" name="id" value="{{ data.id }}">
+          <input type="text" name="textfield" value="{{ data.staff_name }}" id="staffName" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="phoneNumber" class="form-label">Phone Number</label>
+          <input type="text" name="textfield7" value="{{ data.phone_number }}" id="phoneNumber" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" name="textfield2" value="{{ data.email }}" id="email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="photo" class="form-label">Photo</label>
+          <div>
+            <img src="{{ data.photo }}" style="height: 100px; width: 100px" class="mb-2" />
+            <input type="file" name="fileField" id="photo" class="form-control" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="idProof" class="form-label">ID Proof</label>
+          <div>
+            <img src="{{ data.photo }}" style="height: 100px; width: 100px" class="mb-2" />
+            <input type="file" name="fileField2" id="idProof" class="form-control" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="pinCode" class="form-label">Pin Code</label>
+          <input type="text" name="textfield3" value="{{ data.pin }}" id="pinCode" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="post" class="form-label">Post</label>
+          <input type="text" name="textfield4" value="{{ data.post }}" id="post" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="place" class="form-label">Place</label>
+          <input type="text" name="textfield5" value="{{ data.place }}" id="place" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="district" class="form-label">District</label>
+          <input type="text" name="textfield6" value="{{ data.district }}" id="district" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <div>
+            <label class="form-check-label">
+              <input type="radio" name="RadioGroup1" {% if data.gender == "Other" %}checked{% endif %} value="Other" class="form-check-input" />
+              Others
+            </label><br>
+            <label class="form-check-label">
+              <input type="radio" name="RadioGroup1" {% if data.gender == "Male" %}checked{% endif %} value="Male" class="form-check-input" />
+              Male
+            </label><br>
+            <label class="form-check-label">
+              <input type="radio" name="RadioGroup1" {% if data.gender == "Female" %}checked{% endif %} value="Female" class="form-check-input" />
+              Female
+            </label><br>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center">
+          <button type="submit" name="button" id="button" class="btn btn-primary w-50 shadow-sm">Edit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+
+{% endblock %}

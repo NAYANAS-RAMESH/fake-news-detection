@@ -1,0 +1,103 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-lg p-5 rounded">
+      <h3 class="text-center text-primary mb-4 fw-bold">User View</h3>
+
+      <!-- Search Form -->
+      <form id="form1" name="form1" method="post" action="/myapp/user_view_post/" class="mb-4">
+        {% csrf_token %}
+        <div class="input-group">
+          <input
+            type="text"
+            name="textfield"
+            id="textfield"
+            class="form-control shadow-sm border-primary"
+            placeholder="Search by Username or Contact"
+            required />
+          <button
+            type="submit"
+            name="button"
+            id="button"
+            class="btn btn-primary shadow-sm">
+            <i class="bi bi-search"></i> Search
+          </button>
+        </div>
+      </form>
+
+      <!-- User Table -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead class="table-dark">
+            <tr class="text-center">
+              <th>SL No</th>
+              <th>Username</th>
+              <th>Contact</th>
+              <th>Photo</th>
+              <th>Address</th>
+              <th>Gender</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr class="text-center">
+              <td>{{ forloop.counter }}</td>
+              <td class="fw-semibold">{{ i.user_name }}</td>
+              <td>{{ i.phone_number }}</td>
+              <td>
+                <img
+                  src="{{ i.photo }}"
+                  alt="Photo"
+                  class="img-thumbnail shadow-sm"
+                  style="width: 100px; height: auto; border-radius: 10px;">
+              </td>
+              <td>
+                <p class="m-0">{{ i.place }}</p>
+                <p class="m-0">{{ i.pin }}</p>
+                <p class="m-0">{{ i.post }}</p>
+                <p class="m-0">{{ i.district }}</p>
+              </td>
+              <td>{{ i.gender }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add some hover effects -->
+  <style>
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+      transition: all 0.3s ease-in-out;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+      color: #fff;
+      transform: scale(1.05);
+    }
+    .table-hover tbody tr:hover {
+      background-color: #f8f9fa;
+      transition: background-color 0.3s ease-in-out;
+    }
+    .img-thumbnail {
+      transition: transform 0.3s ease-in-out;
+    }
+    .img-thumbnail:hover {
+      transform: scale(1.1);
+    }
+    .fw-bold {
+      font-weight: bold;
+    }
+    .shadow-lg {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</body>
+
+{% endblock %}

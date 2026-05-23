@@ -1,0 +1,51 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+
+    <!-- 📋 Work Table -->
+    <div class="card shadow-sm p-4">
+      <h4 class="text-center text-primary mb-3">Assign Work List</h4>
+
+      <table class="table table-bordered table-hover table-striped">
+        <thead class="table-primary">
+          <tr>
+            <th>#</th>
+              <th>Date</th>
+
+            <th>Work Title</th>
+            <th>Details</th>
+            <th>Work Date</th>
+            <th>Location</th>
+            <th>Reporter Details</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.WORK.work_title }}</td>
+            <td>{{ i.WORK.details }}</td>
+            <td>{{ i.WORK.work_date }}</td>
+            <td>{{ i.WORK.located }}</td>
+            <td><img src="{{ i.STAFF.photo }}" height="100" width="100"><br> {{ i.STAFF.staff_name }}<br>{{ i.STAFF.email }}<br>{{ i.STAFF.phone_number }}</td>
+
+            <td>
+              <a href="/myapp/delete_assign_work/{{ i.id }}" class="btn btn-danger btn-sm"
+                 onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+</body>
+
+{% endblock %}

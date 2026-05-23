@@ -1,0 +1,44 @@
+{% extends "staff/staffindex.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+
+    <div class="card shadow-sm p-4">
+      <h4 class="text-center text-primary mb-4">Update Work Status</h4>
+
+      <form method="post" action="/myapp/update_work_post/">
+        {% csrf_token %}
+
+        <div class="row g-3 justify-content-center">
+
+          <!-- Select Reporter -->
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Select Status</label>
+            <select name="status" class="form-control" required>
+              <option value="">-- Select Status --</option>
+
+              <option>Pending</option>
+              <option>Progress</option>
+              <option>Completed</option>
+              <option>Not Completed</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-center mt-4">
+          <button type="submit" class="btn btn-primary btn-lg">
+            Update
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</body>
+
+{% endblock %}

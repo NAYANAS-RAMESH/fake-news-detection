@@ -1,0 +1,107 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-lg p-5 rounded">
+      <h3 class="text-center text-primary mb-4 fw-bold">Staff Management</h3>
+
+      <!-- Search Form -->
+      <form id="form1" name="form1" method="post" action="/myapp/staff_view_post/" class="mb-4">
+        {% csrf_token %}
+        <div class="input-group">
+          <input
+            type="text"
+            name="search"
+            class="form-control border-primary shadow-sm"
+            placeholder="Search by Username "
+            aria-label="Search"
+            aria-describedby="search-button"
+          />
+          <button
+            type="submit"
+            name="button"
+            id="button"
+            class="btn btn-primary shadow-sm"
+            id="search-button">
+            <i class="bi bi-search"></i> Search
+          </button>
+        </div>
+      </form>
+
+      <!-- Staff Table -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle table-striped">
+          <thead class="table-dark">
+            <tr class="text-center">
+                <th>sl/no</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Photo</th>
+              <th>Address</th>
+              <th>Gender</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr class="text-center">
+            <td>{{ forloop.counter }}</td>
+              <td class="fw-semibold">{{ i.staff_name }}</td>
+              <td>{{ i.email }}</td>
+              <td>
+                <img
+                  src="{{ i.photo }}"
+                  alt="Photo"
+                  class="img-thumbnail shadow-sm"
+                  style="width: 150px; height: auto; border-radius: 10px;">
+              </td>
+              <td>
+                <p class="m-0">{{ i.place }}</p>
+                <p class="m-0">{{ i.pin }}</p>
+                <p class="m-0">{{ i.post }}</p>
+                <p class="m-0">{{ i.district }}</p>
+              </td>
+              <td>{{ i.gender }}</td>
+              <td>
+                <div class="d-flex justify-content-center gap-2">
+                  <a
+                    href="/myapp/edit_staff_get/{{ i.id }}"
+                    class="btn btn-outline-info btn-sm px-3 shadow-sm">
+                    <i class="bi bi-pencil-fill"></i> Edit
+                  </a>
+                  <a
+                    href="/myapp/delete_staff/{{ i.id }}"
+                    class="btn btn-outline-danger btn-sm px-3 shadow-sm">
+                    <i class="bi bi-trash-fill"></i> Delete
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add interactive hover animation -->
+  <style>
+    .btn-outline-info:hover {
+      background-color: #17a2b8;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-danger:hover {
+      background-color: #dc3545;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    .table-hover tbody tr:hover {
+      background-color: #f8f9fa;
+      transition: background-color 0.3s ease;
+    }
+  </style>
+</body>
+
+{% endblock %}

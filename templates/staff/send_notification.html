@@ -1,0 +1,57 @@
+{% extends "staff/staffindex.html" %}
+{% block body %}
+
+<body style="background-color: #f8f9fa; font-family: Arial, sans-serif; padding: 20px;">
+  <div class="container mt-5">
+    <div class="card shadow-sm" style="max-width: 500px; margin: auto; border-radius: 10px; overflow: hidden;">
+      <div class="card-header bg-success text-white text-center">
+        <h3>Send Notification</h3>
+      </div>
+      <div class="card-body">
+        <form id="form1" name="form1" method="post" action="/myapp/send_notification_post/">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="textfield3" class="form-label">Notification:</label>
+            <input
+              type="text"
+              name="textfield2"
+              id="textfield3"
+              class="form-control"
+              placeholder="Enter your notification"
+              required
+            />
+          </div>
+          <div class="text-center">
+            <button type="submit" name="button" id="button" class="btn btn-success w-100 stylish-button">
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+
+<style>
+  .stylish-button {
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    padding: 10px 20px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .stylish-button:hover {
+    background-color: #28a745;
+    color: #fff;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .stylish-button:active {
+    transform: translateY(1px);
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+</style>
+{% endblock %}

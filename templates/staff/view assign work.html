@@ -1,0 +1,55 @@
+{% extends "staff/staffindex.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+
+    <!-- 📋 Work Table -->
+    <div class="card shadow-sm p-4">
+      <h4 class="text-center text-primary mb-3">Assign Work List</h4>
+
+      <table class="table table-bordered table-hover table-striped">
+        <thead class="table-primary">
+          <tr>
+            <th>#</th>
+              <th>Date</th>
+
+            <th>Work Title</th>
+            <th>Details</th>
+            <th>Work Date</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.WORK.work_title }}</td>
+            <td>{{ i.WORK.details }}</td>
+            <td>{{ i.WORK.work_date }}</td>
+            <td>{{ i.WORK.located }}</td>
+            <td>{{ i.status }}</td>
+
+            <td>
+
+{#                {% if i.status == 'Assigned' %}#}
+              <a href="/myapp/update_work_status/{{ i.id }}#meetings" class="btn btn-danger btn-sm"
+                 >Update</a>
+
+{#                {% else %}{{ i.status }}{% endif %}#}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+</body>
+
+{% endblock %}

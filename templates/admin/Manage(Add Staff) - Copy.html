@@ -1,0 +1,92 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-sm p-4">
+      <h3 class="text-center text-primary mb-4">Add Staff</h3>
+      <form action="/myapp/Manage_addstaff_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+        {% csrf_token %}
+        <div class="row g-3">
+          <!-- Username -->
+          <div class="col-md-6">
+            <label for="textfield" class="form-label fw-bold">Username</label>
+            <input type="text" name="textfield" id="textfield" class="form-control" required />
+          </div>
+
+          <!-- Phone Number -->
+          <div class="col-md-6">
+            <label for="textfield7" class="form-label fw-bold">Phone Number</label>
+            <input type="text" name="textfield7" id="textfield7" pattern="[6789][0-9]{9}" class="form-control" required />
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label for="textfield2" class="form-label fw-bold">Email</label>
+            <input type="email" name="textfield2" id="textfield2" class="form-control" required />
+          </div>
+
+          <!-- Photo -->
+          <div class="col-md-6">
+            <label for="fileField" class="form-label fw-bold">Photo</label>
+            <input type="file" name="fileField" accept="image/jpeg" id="fileField" class="form-control" required />
+          </div>
+
+          <!-- ID Proof -->
+          <div class="col-md-6">
+            <label for="fileField2" class="form-label fw-bold">ID Proof</label>
+            <input type="file" name="fileField2" accept="image/jpeg" id="fileField2" class="form-control" required />
+          </div>
+
+          <!-- Pin Code -->
+          <div class="col-md-6">
+            <label for="textfield3" class="form-label fw-bold">Pin Code</label>
+            <input type="text" name="textfield3" id="textfield3" pattern="[6][0-9]{5}" class="form-control" required />
+          </div>
+
+          <!-- Post -->
+          <div class="col-md-6">
+            <label for="textfield4" class="form-label fw-bold">Post</label>
+            <input type="text" name="textfield4" id="textfield4" class="form-control" required />
+          </div>
+
+          <!-- Place -->
+          <div class="col-md-6">
+            <label for="textfield5" class="form-label fw-bold">Place</label>
+            <input type="text" name="textfield5" id="textfield5" class="form-control" required />
+          </div>
+
+          <!-- District -->
+          <div class="col-md-6">
+            <label for="textfield6" class="form-label fw-bold">District</label>
+            <input type="text" name="textfield6" id="textfield6" class="form-control" required />
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Gender</label>
+            <div class="form-check">
+              <input type="radio" name="RadioGroup1" value="Male" id="RadioGroup1_0" class="form-check-input" />
+              <label for="RadioGroup1_0" class="form-check-label">Male</label>
+            </div>
+            <div class="form-check">
+              <input type="radio" name="RadioGroup1" value="Female" id="RadioGroup1_1" class="form-check-input" />
+              <label for="RadioGroup1_1" class="form-check-label">Female</label>
+            </div>
+            <div class="form-check">
+              <input type="radio" name="RadioGroup1" value="Others" id="RadioGroup1_2" class="form-check-input" />
+              <label for="RadioGroup1_2" class="form-check-label">Others</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-center mt-4">
+          <button type="submit" name="button" id="button" class="btn btn-primary btn-lg">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+
+{% endblock %}

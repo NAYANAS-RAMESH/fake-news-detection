@@ -1,0 +1,62 @@
+{% extends "staff/staffindex.html" %}
+{% block body %}
+
+<body style="background-color: #f8f9fa; font-family: Arial, sans-serif; padding: 20px;">
+  <div class="container mt-5">
+    <div class="card shadow-sm" style="max-width: 600px; margin: auto; border-radius: 10px; overflow: hidden;">
+      <div class="card-header bg-success text-white text-center">
+        <h3>Edit News</h3>
+      </div>
+      <div class="card-body">
+        <form action="/myapp/edit_staffview_news_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+          {% csrf_token %}
+          <input type="hidden" name="id" value="{{ data.id }}">
+
+          <div class="mb-3">
+            <label for="textfield2" class="form-label">Place:</label>
+            <input
+              type="text"
+              name="textfield2"
+              id="textfield2"
+              class="form-control"
+              value="{{ data.place }}"
+              placeholder="Enter place"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="textfield3" class="form-label">News:</label>
+            <input
+              type="text"
+              name="textfield3"
+              id="textfield3"
+              class="form-control"
+              value="{{ data.news_title }}"
+              placeholder="Enter news title"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="fileField" class="form-label">Photo:</label>
+            <div class="text-center mb-3">
+              <img
+                src="{{ data.photo }}"
+                alt="Existing Photo"
+                class="img-fluid rounded shadow-sm"
+                style="max-width: 100%; height: auto; border: 1px solid #ddd;"
+              />
+            </div>
+            <input type="file" name="fileField" id="fileField" class="form-control" />
+          </div>
+
+          <div class="d-flex justify-content-center">
+          <button type="submit" name="button" id="button" class="btn btn-primary w-50 shadow-sm">Edit</button>
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+{% endblock %}

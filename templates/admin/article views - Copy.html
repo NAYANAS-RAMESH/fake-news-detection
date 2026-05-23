@@ -1,0 +1,27 @@
+{% extends "admin/index.html" %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/myapp/article_views_post/">
+    {% csrf_token %}
+    <table class="pull-left>
+    <tr>
+      <td>&nbsp;<input type="text" name="search"/></td>
+      <td><input type="submit" name="button" id="button" value="Search" /></td>
+    </tr>
+  </table>
+  <table class="table table-bordered">
+    <tr>
+        <td>sl/no</td>
+      <td>News Description</td>
+    </tr>
+      {% for i in data %}
+
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>news_description</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

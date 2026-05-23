@@ -1,0 +1,109 @@
+{% extends "staff/staffindex.html" %}
+{% block body %}
+<body>
+<form action="/myapp/add_news_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+    {% csrf_token %}
+  <table class="form-table">
+    <tr>
+      <td class="label">Latitude:</td>
+      <td><input type="text" name="textfield1" id="textfield1" class="input-text" placeholder="Enter the Latitude" required/></td>
+    </tr>
+      <tr>
+      <td class="label">Longitude:</td>
+      <td><input type="text" name="textfield2" id="textfield2" class="input-text" placeholder="Enter the Longitude" required/></td>
+    </tr>
+    <tr>
+      <td class="label">News:</td>
+      <td><input type="text" name="textfield3" id="textfield3" class="input-text" placeholder="Enter the news" required/></td>
+    </tr>
+      <tr>
+      <td class="label">Place:</td>
+      <td><input type="text" name="place" id="place" class="input-text" placeholder="Enter the place" required/></td>
+    </tr>
+      <tr>
+      <td class="label">District:</td>
+      <td><input type="text" name="district" id="district" class="input-text" placeholder="Enter the district" required/></td>
+    </tr>
+    <tr>
+      <td class="label">Files:</td>
+      <td><input type="file" name="fileField" id="fileField" class="input-file" required/></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center">
+        <input
+          type="submit"
+          name="button"
+          id="button"
+          value="Submit"
+          class="styled-button" />
+      </td>
+    </tr>
+  </table>
+</form>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 20px;
+    color: #333;
+  }
+
+  .form-table {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .form-table td {
+    padding: 15px;
+  }
+
+  .label {
+    text-align: right;
+    font-weight: bold;
+    color: #555;
+    width: 30%;
+  }
+
+  .input-text, .input-file {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+
+  .input-text:focus, .input-file:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+  }
+
+  .styled-button {
+    background-color: #4CAF50; /* Green */
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 24px; /* Rounded corners */
+    transition: 0.3s ease; /* Smooth transition */
+  }
+
+  .styled-button:hover {
+    background-color: #45a049; /* Darker green on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
+  }
+</style>
+</body>
+{% endblock %}

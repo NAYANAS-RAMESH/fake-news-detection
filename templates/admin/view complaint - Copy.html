@@ -1,0 +1,134 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded">
+      <h3 class="text-center text-primary mb-4 fw-bold">Complaint Management</h3>
+
+      <!-- Search Form -->
+      <form id="form1" name="form1" method="post" action="/myapp/view_complaint_post/" class="mb-4">
+        {% csrf_token %}
+        <div class="row g-3 align-items-center">
+          <div class="col-auto">
+            <label for="fromDate" class="col-form-label fw-semibold">From</label>
+          </div>
+          <div class="col-auto">
+            <input
+              type="date"
+              id="fromDate"
+              name="textfield"
+              class="form-control shadow-sm border-primary"
+              required />
+          </div>
+          <div class="col-auto">
+            <label for="toDate" class="col-form-label fw-semibold">To</label>
+          </div>
+          <div class="col-auto">
+            <input
+              type="date"
+              id="toDate"
+              name="textfield2"
+              class="form-control shadow-sm border-primary"
+              required />
+          </div>
+          <div class="col-auto">
+            <button
+              type="submit"
+              name="button"
+              id="button"
+              class="btn btn-primary shadow-sm">
+              <i class="bi bi-search"></i> Search
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Complaints Table -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead class="table-dark">
+            <tr class="text-center">
+              <th>SI No</th>
+              <th>Date</th>
+              <th>Complaint</th>
+              <th>Username</th>
+              <th>Status</th>
+              <th>Reply</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr class="text-center">
+              <td>{{ forloop.counter }}</td>
+              <td>{{ i.date }}</td>
+              <td>{{ i.complaint }}</td>
+              <td>{{ i.USER.user_name }}</td>
+              <td>
+                <span class="badge {% if i.status == 'pending' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                  {{ i.status|title }}
+                </span>
+              </td>
+              <td>
+                {% if i.status == "pending" %}
+                  <a
+                    href="/myapp/send_reply_get/{{ i.id }}"
+                    class="btn btn-info btn-sm shadow-sm">
+                    Reply
+                  </a>
+                {% else %}
+                  <span class="text-success">{{ i.reply }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add some hover and styling effects -->
+  <style>
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+      transition: all 0.3s ease-in-out;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+      transform: scale(1.05);
+    }
+    .btn-info {
+      background-color: #17a2b8;
+      border-color: #17a2b8;
+      transition: all 0.3s ease-in-out;
+    }
+    .btn-info:hover {
+      background-color: #138496;
+      border-color: #138496;
+      transform: scale(1.05);
+    }
+    .table-hover tbody tr:hover {
+      background-color: #f8f9fa;
+      transition: background-color 0.3s ease-in-out;
+    }
+    .fw-bold {
+      font-weight: bold;
+    }
+    .badge {
+      padding: 0.5em 1em;
+      font-size: 0.9em;
+      border-radius: 5px;
+    }
+    .shadow-lg {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    .shadow-sm {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</body>
+
+{% endblock %}
